@@ -6,19 +6,20 @@ def pos(position):
     return row, col
 
 game = TicTacToe()
+exit_game= False
 
-while True:
+while not exit_game:
     while True:
         game.print_board()
         move = input("Enter position (1-9): ")
         if move.lower()=="exit":
+            exit_game=True
             break
     
         if move.lower()=='u':
             if not game.undo():
                 print(f"INVALID INPUT")
                 continue
-            game.undo()
             continue
 
         if not move.isdigit():
@@ -50,8 +51,9 @@ while True:
 
 
         game.switch_player()
-
+    
     print(f"X_score:{game.score['X']},O_score:{game.score['O']}")
+        
 
     replay = input("Play again? (y/n): ")
     if replay.lower() != 'y':

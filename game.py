@@ -12,6 +12,7 @@ class TicTacToe:
     
     def undo(self):
         if self.move_history==[]:
+            
             return False
         
         row,col,player=self.move_history.pop()

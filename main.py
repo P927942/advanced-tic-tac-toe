@@ -14,6 +14,9 @@ while True:
         break
     
     if move.lower()=='u':
+        if not game.undo():
+            print(f"INVALID INPUT")
+            continue
         game.undo()
         continue
 
@@ -37,7 +40,7 @@ while True:
         game.print_board()
         print(f"Player {game.current_player} wins!")
         break
-    
+
     if game.is_draw():
         game.print_board()
         print(f"its a draw")

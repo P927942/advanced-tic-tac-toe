@@ -35,7 +35,28 @@ class TicTacToe:
 
         return False
     
+    def make_move(self, row, col):
+        # Check if cell is already occupied
+        if self.board[row][col] != ' ':
+            return False
+
+        # Place the move
+        self.board[row][col] = self.current_player
+
+        # Save move for undo
+        self.move_history.append((row, col, self.current_player))
+
+        return True
     
+    def switch_player(self):
+        if self.current_player == 'X':
+            self.current_player = 'O'
+        else:
+            self.current_player = 'X'
+
+    
+
+
 
 
         

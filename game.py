@@ -9,6 +9,18 @@ class TicTacToe:
         self.current_player = 'X'
         self.move_history = []
         self.score = {'X': 0, 'O': 0}
+    
+    def undo(self):
+        if self.move_history==[]:
+            return False
+        
+        row,col,player=self.move_history.pop()
+        
+
+        self.board[row][col]=' '
+        self.current_player=player
+
+        
 
     def print_board(self):
         print()

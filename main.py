@@ -1,19 +1,36 @@
 from game import TicTacToe
 
+def position_to_coords(position):
+    row = (position - 1) // 3
+    col = (position - 1) % 3
+    return row, col
+
 game = TicTacToe()
 
-# First move
-game.make_move(0, 0)   # X
-game.switch_player()
+while True:
+    game.print_board()
+    move = input("Enter position (1-9): ")
 
-# Second move
-game.make_move(1, 1)   # O
-game.switch_player()
+    if not move.isdigit():
+        print("Invalid input. Enter a number.")
+        continue
 
-# Invalid move (same cell)
-success = game.make_move(0, 0)
+    position = int(move)
 
-game.print_board()
+    if position < 1 or position > 9:
+        print("Position must be between 1 and 9.")
+        continue
 
-print("Invalid move accepted?", success)
-print("Current player:", game.current_player)
+    row, col = position_to_coords(position)
+
+    if not game.make_move(row, col):
+        print("Cell already occupied.")
+        continue
+
+    if game.check_winner(game.current_player):
+        game.print_board()
+        print(f"Player {game.current_player} wins!")
+        break
+
+    game.switch_player()
+

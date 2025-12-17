@@ -11,14 +11,14 @@ exit_game= False
 while not exit_game:
     while True:
         game.print_board()
-        move = input("Enter position (1-9): ")
+        move = input("Enter position (1-9),'u' to undo and 'exit' to quit ")
         if move.lower()=="exit":
             exit_game=True
             break
     
         if move.lower()=='u':
             if not game.undo():
-                print(f"INVALID INPUT")
+                print(f"Undo not possible")
                 continue
             continue
 

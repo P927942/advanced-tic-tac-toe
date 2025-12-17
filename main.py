@@ -1,6 +1,17 @@
 from game import TicTacToe
 
 game = TicTacToe()
-print(game.board)
-print(game.current_player)
-print(game.score)
+
+game.board = [
+    ['X', 'X', 'X'],
+    [' ', 'O', ' '],
+    [' ', ' ', 'O']
+]
+
+game.print_board()
+
+if game.check_winner('X'):
+    print("X wins")
+else:
+    print("No winner")
+

@@ -19,6 +19,7 @@ class TicTacToe:
 
         self.board[row][col]=' '
         self.current_player=player
+        return True
 
         
 
@@ -65,6 +66,10 @@ class TicTacToe:
             self.current_player = 'O'
         else:
             self.current_player = 'X'
+
+    def is_draw(self):
+        return all(cell != ' ' for row in self.board for cell in row) 
+    
 
     
 

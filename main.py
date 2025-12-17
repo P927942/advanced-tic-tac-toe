@@ -8,44 +8,56 @@ def pos(position):
 game = TicTacToe()
 
 while True:
-    game.print_board()
-    move = input("Enter position (1-9): ")
-    if move.lower()=="exit":
-        break
+    while True:
+        game.print_board()
+        move = input("Enter position (1-9): ")
+        if move.lower()=="exit":
+            break
     
-    if move.lower()=='u':
-        if not game.undo():
-            print(f"INVALID INPUT")
+        if move.lower()=='u':
+            if not game.undo():
+                print(f"INVALID INPUT")
+                continue
+            game.undo()
             continue
-        game.undo()
-        continue
 
-    if not move.isdigit():
-        print("Enter a number.")
-        continue
+        if not move.isdigit():
+            print("Enter a number.")
+            continue
 
-    position = int(move)
+        position = int(move)
 
-    if position < 1 or position > 9:
-        print("Position must be between 1 and 9.")
-        continue
+        if position < 1 or position > 9:
+            print("Position must be between 1 and 9.")
+            continue
 
-    row, col = pos(position)
+        row, col = pos(position)
 
-    if not game.make_move(row, col):
-        print("Cell already occupied.")
-        continue
+        if not game.make_move(row, col):
+            print("Cell already occupied.")
+            continue
 
-    if game.check_winner(game.current_player):
-        game.print_board()
-        print(f"Player {game.current_player} wins!")
+        if game.check_winner(game.current_player):
+            game.print_board()
+            print(f"Player {game.current_player} wins!")
+            game.update_score(game.current_player)
+            break
+
+        if game.is_draw():
+            game.print_board()
+            print(f"its a draw")
+            break
+
+
+        game.switch_player()
+
+    print(f"X_score:{game.score['X']},O_score:{game.score['O']}")
+
+    replay = input("Play again? (y/n): ")
+    if replay.lower() != 'y':
+        print("Thanks for playing!")
         break
 
-    if game.is_draw():
-        game.print_board()
-        print(f"its a draw")
-        break
+    game.reset_board()
 
-
-    game.switch_player()
 

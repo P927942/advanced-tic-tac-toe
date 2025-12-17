@@ -12,7 +12,6 @@ class TicTacToe:
     
     def undo(self):
         if self.move_history==[]:
-            
             return False
         
         row,col,player=self.move_history.pop()
@@ -70,6 +69,19 @@ class TicTacToe:
 
     def is_draw(self):
         return all(cell != ' ' for row in self.board for cell in row) 
+    
+    def reset_board(self):
+        self.board = [
+            [' ', ' ', ' '],
+            [' ', ' ', ' '],
+            [' ', ' ', ' ']
+        ]
+        self.current_player = 'X'
+        self.move_history.clear()
+
+    def update_score(self, winner):
+        self.score[winner] += 1
+
     
 
     
